@@ -23,4 +23,3 @@ class WebPage(val document: Document) {
       .filter { it.startsWith("https://") || it.startsWith("http://") }
       .map { URL(it) }
   }
-}

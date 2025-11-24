@@ -23,7 +23,6 @@ class SearchEngine(val map: Map<URL, WebPage>) {
   }
 }
 
-class SearchResult(val url: URL, val numRefs: Int)
 
 class SearchResultsSummary(val query: String, val results: List<SearchResult>) {
   override fun toString() = "Results for $query:\n" + results.joinToString("\n") { " ${it.url} - ${it.numRefs} references" }
