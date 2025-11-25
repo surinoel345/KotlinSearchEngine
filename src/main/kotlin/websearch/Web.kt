@@ -8,6 +8,8 @@ class URL(val url: String) {
     return url
   }
 
+  override fun equals(other: Any?): Boolean = other is URL && url == other.url
+
   fun download(): WebPage = WebPage(Jsoup.connect(url).get())
 }
 
@@ -23,3 +25,4 @@ class WebPage(val document: Document) {
       .filter { it.startsWith("https://") || it.startsWith("http://") }
       .map { URL(it) }
   }
+}
